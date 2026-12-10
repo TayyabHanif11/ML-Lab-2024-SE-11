@@ -17,3 +17,6 @@ New Web Service -> connect this GitHub repo -> Build: `pip install -r requiremen
 -> Start: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
 
 Test accuracy of the model: MAE 1.24 lakh, R2 0.90 (see saved-model/metrics.json).
+
+**Live app:** https://car-price-predictor-one-lime.vercel.app
+**Author:** <Tayyab Hanif>, <2024-SE-11>
