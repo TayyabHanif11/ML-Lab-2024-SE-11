@@ -4,7 +4,7 @@ Serves the Lab 06 multiple linear regression model (six cars, OLX Pakistan data)
 
 - `train_model.py` trains the model and saves it to `saved-model/` (model.joblib + notes)
 - `api/` FastAPI: `GET /options`, `GET /health`, `POST /predict` (the website is served from `/`)
-- `ui/` index.html, styles.css, app.js
+- `public/` index.html, styles.css, app.js
 
 ## Run locally
     pip install -r requirements.txt
@@ -12,7 +12,7 @@ Serves the Lab 06 multiple linear regression model (six cars, OLX Pakistan data)
     uvicorn api.main:app --reload
 Open http://127.0.0.1:8000 (API docs at /docs).
 
-## Deploy (Render)
+## Deploy (Vercel: Root Directory = Lab07, Framework = FastAPI)
 New Web Service -> connect this GitHub repo -> Build: `pip install -r requirements.txt`
 -> Start: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
 

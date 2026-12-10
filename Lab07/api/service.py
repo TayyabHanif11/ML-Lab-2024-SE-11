@@ -18,7 +18,13 @@ def load():
     _metrics = json.loads((BASE / "metrics.json").read_text())
 
 
+def _ensure():
+    if _pipeline is None:
+        load()
+
+
 def is_ready() -> bool:
+    _ensure()
     return _pipeline is not None
 
 
@@ -27,6 +33,7 @@ def options() -> dict:
 
 
 def predict(model: str, year: int, km_driven: float, fuel: str) -> dict:
+    _ensure()
     row = pd.DataFrame(
         {
             "Age": [REFERENCE_YEAR - year],

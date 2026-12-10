@@ -1,4 +1,5 @@
 import logging
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -13,12 +14,6 @@ log = logging.getLogger("car-api")
 
 app = FastAPI(title="Used Car Price Predictor", description="Lab 07: serves the Lab 06 model")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-
-
-@app.on_event("startup")
-def startup() -> None:
-    service.load()
-    log.info("model loaded")
 
 
 @app.get("/health")
@@ -39,6 +34,8 @@ def predict(car: CarRequest):
     return result
 
 
-# the website itself (served from the same URL, so one deployment is enough)
-UI = Path(__file__).resolve().parent.parent / "ui"
-app.mount("/", StaticFiles(directory=UI, html=True), name="ui")
+# The website lives in public/. On Vercel the platform serves public/ itself;
+# on a normal server (or on your laptop) FastAPI serves it from the same URL.
+if not os.environ.get("VERCEL"):
+    PUBLIC = Path(__file__).resolve().parent.parent / "public"
+    app.mount("/", StaticFiles(directory=PUBLIC, html=True), name="ui")
