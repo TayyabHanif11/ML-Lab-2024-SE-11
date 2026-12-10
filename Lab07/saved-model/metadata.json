@@ -1,0 +1,12 @@
+{
+  "name": "Used car price model (Lab 06, multiple linear regression)",
+  "saved_on": "2026-12-10",
+  "source_data": "pakistan_used_cars_clean.csv (OLX Pakistan ads, Open Data Pakistan 2021)",
+  "training": "train_model.py: 80/20 split, random_state=42, OneHotEncoder(drop=first) + LinearRegression",
+  "reference_year_for_age": 2020,
+  "python": "3.13.18",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "joblib": "1.6.0"
+}

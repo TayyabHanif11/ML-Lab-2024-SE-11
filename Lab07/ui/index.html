@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Used Car Price Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Used Car Price Predictor</h1>
+    <p class="sub">Estimate the OLX price of a used car in Pakistan (2005&ndash;2018 models).</p>
+    <form id="car-form">
+      <label for="model">Car model</label>
+      <select id="model" required></select>
+
+      <label for="year">Model year</label>
+      <input id="year" type="number" min="2005" max="2018" value="2015" required>
+
+      <label for="km">Mileage (km)</label>
+      <input id="km" type="number" min="1000" max="300000" step="1000" value="60000" required>
+
+      <label for="fuel">Fuel</label>
+      <select id="fuel"><option>Petrol</option><option>CNG</option></select>
+
+      <button type="submit">Estimate price</button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

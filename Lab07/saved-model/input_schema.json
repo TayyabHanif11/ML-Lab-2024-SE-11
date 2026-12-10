@@ -1,0 +1,16 @@
+{
+  "year": "integer, 2005-2018 (Age = 2020 - year)",
+  "km_driven": "number, 1000-300000",
+  "fuel": [
+    "Petrol",
+    "CNG"
+  ],
+  "model": [
+    "Alto",
+    "City IVTEC",
+    "Civic",
+    "Corolla GLI",
+    "Cultus VXR",
+    "Mehran VXR"
+  ]
+}
